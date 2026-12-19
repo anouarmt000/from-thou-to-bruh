@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anouarmt000.github.io/from-thou-to-bruh/sitemap.xml
