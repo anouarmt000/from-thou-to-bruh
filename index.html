@@ -886,6 +886,37 @@ img{max-width:100%}
     <p class="credits">No accounts and no cookies. Anonymous visit counts (GoatCounter) help improve the site; no personal data is stored. Pronunciation uses your browser's built-in speech synthesis, so the voice you hear depends on your device.</p>
   </div>
 </footer>
+
+<section id="shareSection" style="max-width:760px;margin:48px auto;padding:28px 22px;text-align:center;border:1px solid rgba(128,128,128,.35);border-radius:18px">
+  <h2 style="margin:0 0 8px">Enjoyed the trip from thou to bruh?</h2>
+  <p style="margin:0 0 18px;opacity:.85">Share it with a friend who loves English, or tell us what confused you. Every share and every note helps this free site grow.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+    <a id="shareWhatsApp" target="_blank" rel="noopener" style="padding:11px 18px;border-radius:999px;background:#25D366;color:#fff;text-decoration:none;font-weight:700">WhatsApp</a>
+    <a id="shareTelegram" target="_blank" rel="noopener" style="padding:11px 18px;border-radius:999px;background:#229ED9;color:#fff;text-decoration:none;font-weight:700">Telegram</a>
+    <a id="shareX" target="_blank" rel="noopener" style="padding:11px 18px;border-radius:999px;background:#000;color:#fff;text-decoration:none;font-weight:700">X</a>
+    <a id="sharePinterest" target="_blank" rel="noopener" style="padding:11px 18px;border-radius:999px;background:#E60023;color:#fff;text-decoration:none;font-weight:700">Pinterest</a>
+    <button type="button" id="shareCopy" style="padding:11px 18px;border-radius:999px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font-weight:700;cursor:pointer">Copy link</button>
+    <a href="https://github.com/anouarmt000/from-thou-to-bruh/issues/new?title=Feedback%20for%20From%20Thou%20to%20Bruh&body=What%20I%20liked%3A%0A%0AWhat%20confused%20me%3A%0A%0AWhat%20I%20want%20next%3A" target="_blank" rel="noopener" style="padding:11px 18px;border-radius:999px;background:#d4af37;color:#111;text-decoration:none;font-weight:700">Give feedback</a>
+  </div>
+  <p id="shareCopied" style="margin:14px 0 0;opacity:0;transition:opacity .3s">Link copied. Thou art a legend.</p>
+</section>
+<script>
+(function(){
+  var url = "https://anouarmt000.github.io/from-thou-to-bruh/";
+  var text = "From Thou to Bruh: Shakespeare said \"Thou liest, knave!\" — the street says \"That\'s cap, bro.\" Learn both worlds of English, free:";
+  var img = "https://anouarmt000.github.io/from-thou-to-bruh/From%20Thou%20to%20Bruh%20share%20card.png";
+  document.getElementById("shareWhatsApp").href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
+  document.getElementById("shareTelegram").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
+  document.getElementById("shareX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
+  document.getElementById("sharePinterest").href = "https://www.pinterest.com/pin/create/button/?url=" + encodeURIComponent(url) + "&media=" + encodeURIComponent(img) + "&description=" + encodeURIComponent(text);
+  document.getElementById("shareCopy").addEventListener("click", function(){
+    var done = function(){ var el=document.getElementById("shareCopied"); el.style.opacity=1; setTimeout(function(){el.style.opacity=0;},2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, done); }
+    else { var t=document.createElement("textarea"); t.value=url; document.body.appendChild(t); t.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(t); done(); }
+  });
+})();
+</script>
+
 <script>
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
